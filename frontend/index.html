@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="container">
+          <div class="logo">
+            <span class="logo-icon">🎓</span>
+            <h1>EduManage <span>Pro</span></h1>
+          </div>
+          <button id="addStudentBtn" class="btn btn-primary">+ Add New Student</button>
+        </div>
+      </header>
+
+      <main class="container">
+        <section class="stats-grid">
+          <div class="stat-card">
+            <h3>Total Students</h3>
+            <p id="totalStudentsCount">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Active Courses</h3>
+            <p id="activeCoursesCount">0</p>
+          </div>
+        </section>
+
+        <section class="student-list-container">
+          <div class="section-header">
+            <h2>Student Directory</h2>
+            <div class="search-box">
+              <input type="text" id="searchInput" placeholder="Search students...">
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table id="studentTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Course</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentTableBody">
+                <!-- Data will be injected here -->
+              </tbody>
+            </table>
+          </div>
+          <div id="loading" class="loading-spinner" style="display: none;">
+            <div class="spinner"></div>
+          </div>
+          <div id="noData" class="no-data" style="display: none;">
+            <img src="https://cdni.iconscout.com/illustration/premium/thumb/empty-state-2130362-1800926.png" alt="No data" width="200">
+            <p>No students found. Add your first student!</p>
+          </div>
+        </section>
+      </main>
+
+      <!-- Modal for Add/Edit -->
+      <div id="studentModal" class="modal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 id="modalTitle">Add New Student</h2>
+            <span class="close">&times;</span>
+          </div>
+          <form id="studentForm">
+            <input type="hidden" id="studentId">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" required placeholder="john@example.com">
+            </div>
+            <div class="form-group">
+              <label for="course">Enrolled Course</label>
+              <input type="text" id="course" required placeholder="Computer Science">
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary cancel-btn">Cancel</button>
+              <button type="submit" class="btn btn-primary">Save Student</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div id="toast" class="toast"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
